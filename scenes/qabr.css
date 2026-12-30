@@ -1,0 +1,32 @@
+/* قبرٌ محفور (al-Khisal 2:395–396): the words keep to a right-hand column over a soft dark scrim, the rooms take the left;
+   below 1280px the words sit on top and the room keeps the foot. One breakpoint, the same as in the canvas. Shape: shama.css. */
+.qabr .stage { background: #070605; }
+.qabr .qbr-t { top: 8vh; max-width: min(100%, 33rem); }
+.qabr .qbr-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -26vh -6vw -20vh -9vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(7, 6, 5, .9), rgba(7, 6, 5, .62) 62%, rgba(7, 6, 5, 0));
+}
+.qabr .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.qabr .qt { font-size: clamp(1.4rem, 1.5vw + .6rem, 2.1rem); margin: .3rem 0; }
+.qabr .kick { color: var(--green-hi); }
+.qabr .src { background: rgba(7, 6, 5, .72); }
+.qabr .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.qbr-gloss { margin: 0; max-width: 33rem; font: .88rem / 1.95 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+@media (max-width: 1279px) {
+  .qabr .qbr-t { left: 0; right: 0; max-width: 100%; }
+  .qabr .qbr-t::before { inset: -8vh 0 -6vh; background: linear-gradient(to bottom, rgba(7, 6, 5, .93) 74%, rgba(7, 6, 5, 0)); }
+  .qabr .cap { font-size: .92rem; line-height: 1.75; max-width: none; }
+  .qabr .qt { font-size: 1.3rem; max-width: none; }
+  .qbr-gloss { max-width: none; font-size: .8rem; line-height: 1.8; }
+}
+@media (min-width: 1280px) and (max-height: 820px) { .qabr .cap { font-size: 1rem; line-height: 1.8; } }
+html:not(.fx-on) .qabr .qbr-t::before { display: none; }
+:root:not(.fx-on) .qabr .stage { padding-bottom: 90vh; } /* the still picture keeps the last screen */
+/* English */
+html.en .qbr-gloss > .en { font-size: .88em; max-width: none; }
+@media (max-width: 1279px) { /* the caption ends above the table of the days */
+  html.en .qabr .cap { line-height: 1.62; }
+  html.en .qabr .cap > .en { max-width: none; line-height: 1.45; }
+  html.en .qabr .src { font-size: .62rem; margin-top: .4rem; }
+}
+@media (max-width: 1279px) { html.en .qbr-gloss > .en { font-size: .8em; line-height: 1.45; } }

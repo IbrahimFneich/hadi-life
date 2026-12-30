@@ -1,0 +1,33 @@
+/* مشقوق الجيب (al-Kafi 1:326–327 h8): the yard of his house in daylight, the people seated round him, al-Hasan at his
+   right. Three text steps: the two captions, then the gloss alone. The words keep to a right-hand column over a soft dark
+   scrim; on phones they sit on top and the yard keeps the lower part. One breakpoint (820px), as in the canvas. Shape:
+   jawad-life sidra.css. */
+.shukr .stage { background: #0b1016; }
+.shukr .sk-t { top: 8vh; max-width: min(100%, 33rem); }
+.shukr .sk-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -26vh -6vw -20vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(8, 13, 19, .88), rgba(8, 13, 19, .56) 62%, rgba(8, 13, 19, 0));
+}
+.shukr .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.shukr .kick { color: var(--green-hi); }
+.shukr .src { background: rgba(8, 13, 19, .72); }
+.sk-gloss { margin: 0; max-width: 33rem; font: .88rem / 1.95 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.sk-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 820px) {
+  .shukr .sk-t { left: 0; right: 0; max-width: 100%; }
+  .shukr .sk-t::before { inset: -8vh 0 -7vh; background: linear-gradient(to bottom, rgba(8, 13, 19, .93) 78%, rgba(8, 13, 19, 0)); }
+  .shukr .cap { max-width: none; font-size: 1rem; line-height: 1.8; }
+  .sk-gloss { max-width: none; font-size: .84rem; line-height: 1.8; }
+}
+html:not(.fx-on) .shukr .sk-t::before { display: none; }
+:root:not(.fx-on) .shukr .stage { padding-bottom: 80vh; }
+/* English */
+html.en .sk-gloss > .en { font-size: .88em; max-width: none; }
+@media (max-width: 820px) { /* the two lines of his words stay clear of the caption's chip */
+  html.en .shukr .cap { line-height: 1.62; }
+  html.en .shukr .cap > .en { max-width: none; line-height: 1.45; }
+  html.en .shukr .src { font-size: .62rem; margin-top: .4rem; }
+  html.en .sk-gloss { font-size: .78rem; line-height: 1.62; }
+  html.en .sk-gloss > .en { font-size: .78em; line-height: 1.42; }
+}
+@media (min-width: 821px) and (max-height: 820px) { html.en.fx-on .shukr .cap, html.en.fx-on .shukr .cap > .en { max-width: none; } html.en.fx-on .shukr .cap { font-size: 1.04rem; line-height: 1.72; } }

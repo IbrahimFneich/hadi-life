@@ -1,0 +1,40 @@
+/* الشمعة (al-Kafi 1:499–500 h4): the words keep to a right-hand column over a soft dark scrim, the night and the house
+   take the left; below 1280px the words sit on top and the house keeps
+   the foot (between 640 and 1280 a column would cover the house). One breakpoint, the same as in the canvas.
+   Shape: jawad-life sayd.css. */
+.shama .stage { background: #04070c; }
+.shama .shm-t { top: 8vh; max-width: min(100%, 33rem); }
+.shama .shm-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -26vh -6vw -20vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(4, 7, 12, .84), rgba(4, 7, 12, .46) 60%, rgba(4, 7, 12, 0));
+}
+.shama .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.shama .kick { color: var(--green-hi); }
+.shama .cap .ayah { font-size: 1.2em; line-height: 1.9; }
+.shama .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.shm-gloss { margin: 0; max-width: 33rem; font: .88rem / 1.95 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.shm-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 1279px) {
+  .shama .shm-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .shama .shm-t::before { inset: -8vh 0 -6vh; background: linear-gradient(to bottom, rgba(4, 7, 12, .92) 70%, rgba(4, 7, 12, 0)); }
+  .shama .cap { font-size: .92rem; line-height: 1.78; max-width: none; }
+  .shama .cap .ayah { font-size: 1.12em; line-height: 1.7; }
+  .shm-gloss { font-size: .8rem; line-height: 1.85; }
+}
+@media (min-width: 1280px) and (max-height: 820px) { .shama .cap { font-size: 1rem; line-height: 1.8; } } /* the last chip stays above the dock */
+html:not(.fx-on) .shama .shm-t::before { display: none; }
+:root:not(.fx-on) .shama .stage { padding-bottom: 90vh; } /* the still picture keeps the last screen */
+/* English */
+html.en .shm-gloss > .en { font-size: .88em; max-width: none; }
+@media (min-width: 1280px) { /* the longest captions of the site: full-width lines and tighter type keep Arabic, English and chip above the dock */
+  html.en.fx-on .shama .shm-t { max-width: min(100%, 34rem); }
+  html.en.fx-on .shama .cap { max-width: none; font-size: 1.06rem; line-height: 1.72; }
+  html.en.fx-on .shama .cap .ayah { font-size: 1.15em; line-height: 1.6; }
+  html.en.fx-on .shama .cap > .en { max-width: none; font-size: .74em; line-height: 1.5; }
+}
+/* on a phone the two long captions show their Arabic, then their English (the class comes from shama.js), above the words on the picture; not during Play (play.js measures the blocks) */
+@media (max-width: 1279px) {
+  html.en.fx-on:not(.playing) .shama:not(.en-b) .shm-long .cap > .en { display: none; }
+  html.en.fx-on:not(.playing) .shama.en-b .shm-long .cap { font-size: 0; line-height: 0; }
+  html.en.fx-on:not(.playing) .shama.en-b .shm-long .cap > .en { font-size: .82rem; line-height: 1.5; max-width: none; margin: 0; }
+}

@@ -1,0 +1,26 @@
+/* عشر رقاع (al-Kafi 1:324 h2): the words keep to a right-hand column over a soft dark scrim, the picture takes the left;
+   below 1180px the words sit on top and the picture keeps the foot. One breakpoint, as in the canvas. Shape: shukr.css. */
+.riqa .stage { background: #070b13; }
+.riqa .rq-t { top: 8vh; max-width: min(100%, 33rem); }
+.riqa .rq-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -26vh -6vw -20vh -10vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(7, 11, 19, .9), rgba(7, 11, 19, .62) 62%, rgba(7, 11, 19, 0));
+}
+.riqa .cap, .riqa .qt { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.riqa .qt { font-size: clamp(1.45rem, 2.2vw + .5rem, 2.5rem); }
+.riqa .kick { color: var(--green-hi); }
+.riqa .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); background: rgba(7, 11, 19, .72); }
+.rq-gloss { margin: 0; max-width: 33rem; font: .88rem / 1.95 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.rq-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 1179px) {
+  .riqa .rq-t { left: 0; right: 0; max-width: 100%; }
+  .riqa .rq-t::before { inset: -8vh 0 -6vh; background: linear-gradient(to bottom, rgba(7, 11, 19, .93) 78%, rgba(7, 11, 19, 0)); }
+  .riqa .cap { max-width: none; font-size: 1rem; line-height: 1.8; }
+  .riqa .qt { font-size: 1.4rem; line-height: 1.6; }
+  .rq-gloss { max-width: none; font-size: .78rem; line-height: 1.75; }
+}
+html:not(.fx-on) .riqa .rq-t::before { display: none; }
+:root:not(.fx-on) .riqa .stage { padding-bottom: 90vh; }
+/* English */
+html.en .rq-gloss > .en { font-size: .88em; max-width: none; }
+@media (max-width: 1179px) { html.en .rq-gloss > .en { font-size: .8em; line-height: 1.45; } }
